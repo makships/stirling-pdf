@@ -17,7 +17,7 @@ Docker setup for a self-hosted Stirling PDF instance. The Windows start path pub
 
 ## Folder structure
 
-- `launcher/` — Windows desktop app, shortcut installer, and start scripts
+- `launcher/` — Windows desktop app, Stirling PDF logo, shortcut installer, and start scripts
 - `tests/` — launcher tests
 - `scripts/start.sh` — Linux start for Docker, Portainer, and Stirling PDF
 - `docs/` — architecture, FAQ, project brief, diagram sources

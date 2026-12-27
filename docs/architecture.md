@@ -43,7 +43,7 @@ Linux host
 |---|---|---|---|
 | `launcher/Stirling PDF.pyw` | Clickable app: starts Docker Desktop if needed, publishes Stirling on the current PC address, opens the browser | Windows network config, Docker Desktop | container `stirling-pdf-local`, the default browser |
 | `launcher/stirling_launch.py` | Launch steps used by the desktop app | Docker inspect output | container `stirling-pdf-local` |
-| `launcher/Install-StirlingPDF-Shortcut.ps1` | Creates the Desktop shortcut **Stirling PDF** | `pythonw.exe`, the `.pyw` launcher | Desktop shortcut |
+| `launcher/Install-StirlingPDF-Shortcut.ps1` | Creates the Desktop shortcut **Stirling PDF** with the Stirling PDF logo | `pythonw.exe`, the `.pyw` launcher, `stirling-pdf.ico` | Desktop shortcut |
 | `launcher/Start-StirlingPDF-Lan.ps1` | Finds the PC IPv4, recreates the local container, waits for healthy, opens the browser | Windows network config, Docker Desktop | container `stirling-pdf-local` |
 | `launcher/Launch-StirlingPDF.ps1` | Opens `http://localhost:8080` when that address already answers | localhost port 8080 | the default browser |
 | `launcher/Launch-StirlingPDF.cmd` | Starts the PowerShell opener above | the `.ps1` beside it | same as the opener |

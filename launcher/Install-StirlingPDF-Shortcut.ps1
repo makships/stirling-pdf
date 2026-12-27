@@ -5,6 +5,7 @@
 $ErrorActionPreference = "Stop"
 $Repo = Split-Path -Parent $PSScriptRoot
 $Launcher = Join-Path $PSScriptRoot "Stirling PDF.pyw"
+$Icon = Join-Path $PSScriptRoot "stirling-pdf.ico"
 
 $pythonw = Get-Command pythonw -ErrorAction SilentlyContinue
 if (-not $pythonw) {
@@ -23,6 +24,9 @@ if (-not (Test-Path $pythonwPath)) {
 if (-not (Test-Path $Launcher)) {
   throw "Launcher not found: $Launcher"
 }
+if (-not (Test-Path $Icon)) {
+  throw "Icon not found: $Icon"
+}
 
 $desktop = [Environment]::GetFolderPath("Desktop")
 $shortcutPath = Join-Path $desktop "Stirling PDF.lnk"
@@ -33,6 +37,7 @@ $shortcut.Arguments = "`"$Launcher`""
 $shortcut.WorkingDirectory = $Repo
 $shortcut.WindowStyle = 7
 $shortcut.Description = "Start Docker and open Stirling PDF"
+$shortcut.IconLocation = "$Icon,0"
 $shortcut.Save()
 
 Write-Host "Created $shortcutPath"

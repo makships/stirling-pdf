@@ -14,7 +14,9 @@ Create the Desktop shortcut once:
 powershell -ExecutionPolicy Bypass -File .\launcher\Install-StirlingPDF-Shortcut.ps1
 ```
 
-Then double-click **Stirling PDF**. The app starts Docker Desktop if needed, publishes Stirling on this PC's current address, and opens the browser.
+Then double-click **Stirling PDF**. The shortcut uses the Stirling PDF logo. The app starts Docker Desktop if needed, publishes Stirling on this PC's current address, and opens the browser.
+
+If the shortcut still shows the Python icon, run the installer again.
 
 ### Why did the bookmark stop opening Stirling PDF?
 
