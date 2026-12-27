@@ -1,0 +1,7 @@
+stirling-data/
+portainer-data/
+.env
+*.log
+.secrets/
+
+portainer-stirling-stack.yml

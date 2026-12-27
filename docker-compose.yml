@@ -1,0 +1,24 @@
+# Stirling PDF server, published directly on host port 8080.
+# Docs: https://docs.stirlingpdf.com/Server/Install/Docker/
+services:
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./stirling-data/configs:/configs
+      - ./stirling-data/logs:/logs
+      - ./stirling-data/customFiles:/customFiles
+      - ./stirling-data/pipeline:/pipeline
+      - ./stirling-data/storage:/storage
+      - ./stirling-data/tessdata:/usr/share/tessdata
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      SYSTEM_DEFAULTLOCALE: en-US
+      # This instance is reached through a forwarded local port. Login stays off
+      # so opening the URL loads the tools immediately.
+      SECURITY_ENABLELOGIN: "false"
+    mem_limit: 4g
+    restart: unless-stopped

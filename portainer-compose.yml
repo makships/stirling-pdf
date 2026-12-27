@@ -1,0 +1,19 @@
+# Portainer CE — Docker GUI used to deploy and manage the Stirling PDF stack.
+# Docs: https://docs.portainer.io/start/install-ce/server/docker/linux
+services:
+  portainer:
+    container_name: portainer
+    image: portainer/portainer-ce:lts
+    restart: always
+    command: ["--admin-password-file", "/run/secrets/portainer_admin_password"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+      - ./.secrets/portainer_admin_password.txt:/run/secrets/portainer_admin_password:ro
+    ports:
+      - "19443:9443"
+      - "19000:9000"
+
+volumes:
+  portainer_data:
+    name: portainer_data
