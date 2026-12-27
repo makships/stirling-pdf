@@ -10,32 +10,30 @@ Official install notes: [Install with Docker](https://docs.stirlingpdf.com/Serve
 
 ![Architecture](docs/architecture.png)
 
-On Windows, a PowerShell script starts `stirling-pdf-local` in Docker Desktop, publishes it on this PC's address at port 18766, and opens the browser. Settings and files stay in named Docker volumes. A Linux host can also run the Compose files: Stirling PDF on port 8080, and Portainer on port 19000.
+On Windows, the Stirling PDF app starts Docker Desktop if needed, starts `stirling-pdf-local`, publishes it on this PC's current address at port 18766, and opens the browser. Settings and files stay in named Docker volumes. A Linux host can also run the Compose files: Stirling PDF on port 8080, and Portainer on port 19000.
 
 The formal write-up is [`docs/architecture.md`](docs/architecture.md). Re-render the picture with `node docs/design/architecture/render.mjs docs/design/architecture/architecture.layout.mjs --out docs --name architecture`. Add `--check` to verify that `docs/architecture.svg` matches the layout.
 
-## Windows: start Stirling on this PC
+## Windows: open Stirling PDF
 
-1. Start Docker Desktop and leave it on **Linux containers**.
-2. From the repo folder, run the start script:
+A browser bookmark stores one fixed address. That page opens only while Docker Desktop is running and the container is still published on that same address. If the PC gets a new address, or Docker is closed, the bookmark stops working.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\launcher\Start-StirlingPDF-Lan.ps1
-```
+Use the Stirling PDF app instead. One click starts Docker Desktop in the background, publishes Stirling on this PC's current address, and opens the browser.
 
-The script finds this PC's IPv4 address, recreates `stirling-pdf-local` from `docker.stirlingpdf.com/stirlingtools/stirling-pdf:3.6.2`, waits until Docker reports healthy, and opens `http://<this-pc-ip>:18766/`.
-
-3. In Docker Desktop, **Containers**, `stirling-pdf-local` should show **Healthy**.
-
-Login is off. The page opens on the tools.
-
-If the container is stopped, start it again from Docker Desktop, or run:
+1. Install Python if `pythonw` is not already on the PC.
+2. From the repo folder, create the Desktop shortcut:
 
 ```powershell
-docker --context desktop-linux start stirling-pdf-local
+powershell -ExecutionPolicy Bypass -File .\launcher\Install-StirlingPDF-Shortcut.ps1
 ```
 
-If this PC's address changes, run the start script again so the published address matches.
+3. Double-click **Stirling PDF** on the Desktop.
+
+The app uses `docker.stirlingpdf.com/stirlingtools/stirling-pdf:3.6.2`, waits until the page answers, and opens `http://<this-pc-ip>:18766/`. Login is off. The page opens on the tools.
+
+You can also double-click `launcher\Stirling PDF.pyw`.
+
+The older PowerShell start script is still in `launcher\Start-StirlingPDF-Lan.ps1`.
 
 ```powershell
 Start-Process "https://github.com/makships/stirling-pdf"
@@ -68,7 +66,8 @@ Settings and files for this path live in `stirling-data/`. That folder stays out
 
 ```
 stirling-pdf/
-├── launcher/     Windows start script and the older localhost opener
+├── launcher/     Stirling PDF desktop app, shortcut installer, and start scripts
+├── tests/        Launcher tests
 ├── scripts/      Linux start script for Docker, Portainer, and Stirling PDF
 ├── docs/         Architecture, FAQ, and the diagram sources
 ├── docker-compose.yml

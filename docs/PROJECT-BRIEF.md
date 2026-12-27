@@ -18,7 +18,7 @@ The official image listens on port 8080 inside the container. On this PC, openin
 
 ## What it looks like today
 
-`launcher/Start-StirlingPDF-Lan.ps1` is the Windows start path. It recreates `stirling-pdf-local`, waits for healthy, and opens `http://<this-pc-ip>:18766/`.
+The Desktop app **Stirling PDF** is the Windows start path. It starts Docker Desktop if needed, publishes `stirling-pdf-local` on the current PC address, and opens `http://<this-pc-ip>:18766/`. A bookmark cannot do that, because it stores one fixed address.
 
 The repo also keeps the Linux Compose files, the Portainer stack, and `scripts/start.sh`. Those are the host path. They are separate from the Windows volumes.
 

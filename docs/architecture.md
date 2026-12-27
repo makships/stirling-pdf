@@ -12,7 +12,8 @@ The Windows path is the one that opens from a PC browser. The Linux Compose path
 
 ```
 Windows PC
-  Start-StirlingPDF-Lan.ps1
+  Stirling PDF.pyw
+       │  starts Docker Desktop if the engine is down
        │  reads the PC IPv4 that has a default gateway
        ▼
   Docker Desktop (context desktop-linux)
@@ -40,6 +41,9 @@ Linux host
 
 | Component | Responsibility | Reads from | Writes to |
 |---|---|---|---|
+| `launcher/Stirling PDF.pyw` | Clickable app: starts Docker Desktop if needed, publishes Stirling on the current PC address, opens the browser | Windows network config, Docker Desktop | container `stirling-pdf-local`, the default browser |
+| `launcher/stirling_launch.py` | Launch steps used by the desktop app | Docker inspect output | container `stirling-pdf-local` |
+| `launcher/Install-StirlingPDF-Shortcut.ps1` | Creates the Desktop shortcut **Stirling PDF** | `pythonw.exe`, the `.pyw` launcher | Desktop shortcut |
 | `launcher/Start-StirlingPDF-Lan.ps1` | Finds the PC IPv4, recreates the local container, waits for healthy, opens the browser | Windows network config, Docker Desktop | container `stirling-pdf-local` |
 | `launcher/Launch-StirlingPDF.ps1` | Opens `http://localhost:8080` when that address already answers | localhost port 8080 | the default browser |
 | `launcher/Launch-StirlingPDF.cmd` | Starts the PowerShell opener above | the `.ps1` beside it | same as the opener |
@@ -81,7 +85,7 @@ The Windows volumes and the Linux `stirling-data/` folders are separate stores. 
 
 ## Invariants
 
-- The Windows start path publishes the container on the PC IPv4 address and port 18766. It does not publish on localhost.
+- The Windows start path publishes the container on the PC IPv4 address and port 18766. The desktop app reads that address each time it runs.
 - Login stays off for both paths in this repo, so opening the URL loads the tools.
 - The Windows image tag is pinned to `3.6.2`. The Compose file uses `latest`.
 - Secrets, runtime PDF data, and the generated Portainer stack file stay out of git.

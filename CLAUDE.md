@@ -13,11 +13,12 @@ Docker setup for a self-hosted Stirling PDF instance. The Windows start path pub
 - The same image family, tag `latest`, in `docker-compose.yml`
 - Docker Desktop on Windows, context `desktop-linux`
 - Portainer CE on the Linux Compose path
-- PowerShell launcher, Bash start script
+- Python desktop launcher, PowerShell start script, Bash start script
 
 ## Folder structure
 
-- `launcher/` — Windows scripts
+- `launcher/` — Windows desktop app, shortcut installer, and start scripts
+- `tests/` — launcher tests
 - `scripts/start.sh` — Linux start for Docker, Portainer, and Stirling PDF
 - `docs/` — architecture, FAQ, project brief, diagram sources
 - `docker-compose.yml` — Stirling PDF on port 8080
@@ -25,7 +26,7 @@ Docker setup for a self-hosted Stirling PDF instance. The Windows start path pub
 
 ## Architectural invariants
 
-- Windows publish address is the PC IPv4, port 18766. The script reads the address at run time.
+- Windows publish address is the PC IPv4, port 18766. The desktop app reads the address at run time.
 - Login stays off (`SECURITY_ENABLELOGIN=false`).
 - Do not commit `.secrets/`, `stirling-data/`, `.env`, or a real PC address.
 - Windows volumes `stirling-pdf-local-config` and `stirling-pdf-local-storage` are separate from Linux `stirling-data/`.

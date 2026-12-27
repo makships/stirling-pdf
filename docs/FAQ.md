@@ -8,21 +8,21 @@ Recipes for the usual questions about this setup. Each entry is the question, th
 
 ### How do I start Stirling PDF on this PC?
 
-Start Docker Desktop first, with Linux containers. Then, from the repo folder:
+Create the Desktop shortcut once:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\launcher\Start-StirlingPDF-Lan.ps1
+powershell -ExecutionPolicy Bypass -File .\launcher\Install-StirlingPDF-Shortcut.ps1
 ```
 
-The script prints the PC address, waits until the container is healthy, and opens the browser.
+Then double-click **Stirling PDF**. The app starts Docker Desktop if needed, publishes Stirling on this PC's current address, and opens the browser.
+
+### Why did the bookmark stop opening Stirling PDF?
+
+The bookmark stores one address, such as `http://<this-pc-ip>:18766/`. It works only while Docker Desktop is running and the container is still published on that same address. Open the Desktop app instead. It looks up the current address each time.
 
 ### How do I open the page again after it is already running?
 
-The start script prints the address. Use that address and port 18766:
-
-```powershell
-Start-Process "http://<this-pc-ip>:18766/"
-```
+Double-click **Stirling PDF**. If the container is already healthy on the current address, the app opens the browser and leaves the container running.
 
 ### How do I check that the container is healthy?
 

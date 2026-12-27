@@ -11,7 +11,7 @@ const VOL = { x: 880, w: 220 };
 
 export default {
   ariaLabel:
-    "Architecture of a self-hosted Stirling PDF setup. On a Windows PC, a PowerShell script finds the PC's IPv4 address, starts a Docker Desktop container named stirling-pdf-local from the Stirling PDF 3.6.2 image, publishes that container on the PC address at port 18766, waits until the container is healthy, and opens the browser. The container keeps settings in one named volume and files in another. Login is off. A second path on a Linux host uses Compose to run Stirling PDF on port 8080 and Portainer on port 19000, with settings and files in folders beside the repo.",
+    "Architecture of a self-hosted Stirling PDF setup. On a Windows PC, the Stirling PDF app starts Docker Desktop if needed, finds the PC's IPv4 address, starts a container named stirling-pdf-local from the Stirling PDF 3.6.2 image, publishes that container on the PC address at port 18766, waits until the container is healthy, and opens the browser. The container keeps settings in one named volume and files in another. Login is off. A second path on a Linux host uses Compose to run Stirling PDF on port 8080 and Portainer on port 19000, with settings and files in folders beside the repo.",
   panels: [
     { x: 20, y: 56, w: 252, h: 210, title: "Image registry", sub: "public image, no login" },
     { x: 300, y: 56, w: 830, h: 430, title: "Your Windows PC", sub: "Docker Desktop, Linux containers" },
@@ -40,8 +40,8 @@ export default {
       w: WIN.w,
       h: 98,
       icon: "code",
-      name: "Start script",
-      lines: ["finds this PC's IPv4", "starts the container", "opens the browser"],
+      name: "Stirling PDF app",
+      lines: ["starts Docker Desktop", "finds this PC's IPv4", "opens the browser"],
     },
     {
       id: "browser",
@@ -171,11 +171,11 @@ export default {
     x: 20,
     y: 770,
     w: 1110,
-    title: "From the PowerShell script to the open page",
+    title: "From the Stirling PDF app to the open page",
     sub: "the Windows path that publishes Stirling on this PC's address",
     steps: [
-      { icon: "code", name: "1 · Address", lines: ["pick the IPv4 with", "a default gateway"] },
-      { icon: "server", name: "2 · Container", lines: ["recreate", "stirling-pdf-local"] },
+      { icon: "code", name: "1 · Docker", lines: ["start Docker Desktop", "if it is not running"] },
+      { icon: "server", name: "2 · Container", lines: ["start or recreate", "stirling-pdf-local"] },
       { icon: "pulse", name: "3 · Health", lines: ["wait until Docker", "reports healthy"] },
       { icon: "browser", name: "4 · Browser", lines: ["open the PC address", "on port 18766"] },
     ],
